@@ -1,0 +1,15 @@
+# Render Blueprint: free web service running ShareFlow in online mode.
+services:
+  - type: web
+    name: shareflow
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: node server.js
+    envVars:
+      - key: ONLINE
+        value: "1"
+      - key: SHAREFLOW_DIR
+        value: /tmp/shareflow
+      - key: ACCESS_CODE
+        sync: false

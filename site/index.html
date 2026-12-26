@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>ShareFlow: private file sharing between Windows and Android</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230F172A'/%3E%3Cpath d='M30 18h27l15 15v27H30z' fill='none' stroke='%23FFFFFF' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M57 18v16h15' fill='none' stroke='%23FFFFFF' stroke-width='5'/%3E%3Cpath d='M50 45v30m-12-12 12 12 12-12' fill='none' stroke='%2338BDF8' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <meta name="description"
+        content="ShareFlow shares files and folders between a Windows 11 PC and an Android browser over your own network. No cloud storage, no app to install.">
+    <style>
+        :root {
+            color-scheme: light dark;
+            --bg: #f4f6f9;
+            --ink: #14202e;
+            --mute: #5a6879;
+            --line: #dce3eb;
+            --blue: #1f5fd6;
+            --on: #fff
+        }
+
+        @media(prefers-color-scheme:dark) {
+            :root {
+                --bg: #0d131a;
+                --ink: #e7edf4;
+                --mute: #9aa8b8;
+                --line: #263241;
+                --blue: #6e9eff;
+                --on: #0b1220
+            }
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 17px/1.6 "Segoe UI", Roboto, system-ui, sans-serif
+        }
+
+        main,
+        footer {
+            max-width: 42rem;
+            margin: auto;
+            padding: 0 1.25rem
+        }
+
+        main {
+            padding-top: 4rem
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            line-height: 1.2;
+            margin: 0 0 .75rem;
+            letter-spacing: -.02em
+        }
+
+        h2 {
+            font-size: 1.1rem;
+            margin: 2.5rem 0 .5rem
+        }
+
+        p,
+        li {
+            color: var(--mute)
+        }
+
+        .lead {
+            font-size: 1.2rem
+        }
+
+        li {
+            margin: .4rem 0
+        }
+
+        a.btn {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: .75rem 1.4rem;
+            border-radius: 8px;
+            background: var(--blue);
+            color: var(--on);
+            font-weight: 600;
+            text-decoration: none
+        }
+
+        a {
+            color: var(--blue)
+        }
+
+        footer {
+            padding-top: 3rem;
+            padding-bottom: 2rem;
+            font-size: .9rem;
+            color: var(--mute)
+        }
+
+        footer a {
+            color: var(--mute)
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <h1>ShareFlow</h1>
+        <p class="lead">Send files and folders between a Windows 11 PC and an Android phone, directly over your own
+            network. Files never go to a cloud server.</p>
+        <a class="btn" href="ShareFlow-Complete-Project.zip">Download ShareFlow for Windows</a>
+        <h2>How it works</h2>
+        <ol>
+            <li>Run ShareFlow on your PC. If the phone isn’t on the same Wi-Fi, it can turn on the Windows hotspot for
+                you.</li>
+            <li>Scan the QR code with your phone camera. No app to install.</li>
+            <li>Approve the phone on the PC, then send files both ways for up to 60 minutes.</li>
+        </ol>
+        <h2>Good to know</h2>
+        <ul>
+            <li>This page is only an introduction. The file sharing runs on your own PC and cannot be used from this
+                website.</li>
+            <li>Local connections use plain HTTP, so use a network or hotspot you trust.</li>
+            <li>Needs Windows 11, Node.js LTS and Chrome on Android. Setup steps are in the README inside the download.
+            </li>
+        </ul>
+    </main>
+    <footer><a href="https://sanchitbuilds-com.onrender.com/">Designed and maintained by SanchitBuilds.com ↗</a></footer>
+</body>
+
+</html>

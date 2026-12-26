@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>ShareFlow</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230F172A'/%3E%3Cpath d='M30 18h27l15 15v27H30z' fill='none' stroke='%23FFFFFF' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M57 18v16h15' fill='none' stroke='%23FFFFFF' stroke-width='5'/%3E%3Cpath d='M50 45v30m-12-12 12 12 12-12' fill='none' stroke='%2338BDF8' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+
+<body>
+    <header>
+        <h1>ShareFlow</h1>
+        <div id="link"><span>PC</span><i></i><span>Phone</span></div>
+        <p id="status" role="status">Starting…</p>
+    </header>
+    <main>
+        <p id="error" role="alert" hidden></p>
+        <section id="start" hidden>
+            <h2>Share over the internet</h2>
+            <p>Start a private sharing room, then scan its QR code with your phone. Files are relayed through this
+                server and deleted when the session ends.</p>
+            <p><input id="access" type="password" placeholder="Access code" autocomplete="off" hidden></p><button
+                id="room">Start sharing</button>
+        </section>
+        <section id="pair" hidden>
+            <h2>Connect your phone</h2>
+            <p>Use the same Wi-Fi as this PC, or this PC’s hotspot.</p>
+            <p id="hs" class="small"></p>
+            <p><label>Network <select id="ips"></select></label></p>
+            <p><label id="remotel" class="small" hidden>Tunnel address (optional) <input id="remoteurl" type="text"
+                        placeholder="https://name.trycloudflare.com"></label></p>
+            <button id="newqr">Show QR code</button>
+            <div id="qrbox" hidden>
+                <h3 id="qrtitle"></h3><img id="qr" alt="QR code to connect your phone">
+                <p id="qrnote"></p>
+                <p id="url"></p><button id="switch" class="plain" hidden>Phone can’t connect? Use the PC
+                    hotspot</button>
+                <p class="small">Each code works once, for 2 minutes.</p>
+            </div>
+        </section>
+        <section id="wait" hidden>
+            <h2 id="waittext"></h2>
+            <p class="code" id="code"></p><button id="approve">Approve</button> <button id="reject"
+                class="plain">Reject</button>
+        </section>
+        <section id="share" hidden>
+            <p><span id="left"></span> <button id="end" class="plain">Disconnect</button></p>
+            <p class="warn">This connection uses local HTTP and is not encrypted. Use a network you trust.</p>
+            <h2>Send</h2>
+            <div id="drop"><label class="button">Choose files<input type="file" id="files" multiple></label> <label
+                    class="button">Choose folder<input type="file" id="dir" webkitdirectory></label></div>
+            <ul id="queue"></ul>
+            <h2>Receive</h2>
+            <p id="empty">Nothing yet. Files sent from the other device appear here.</p>
+            <p><a id="zip" href="/api/zip" hidden>Download all as ZIP (keeps folders)</a></p>
+            <ul id="inbox"></ul>
+            <p id="where"></p>
+            <label class="small">Check a downloaded file <input type="file" id="check"></label>
+        </section>
+        <section>
+            <h2>History</h2><select id="filter">
+                <option value="">All</option>
+                <option>Verified</option>
+                <option>Failed</option>
+                <option>Cancelled</option>
+            </select> <button id="clear" class="plain">Clear history</button>
+            <ul id="history"></ul>
+        </section>
+        <details>
+            <summary>Connection help</summary>
+            <p>Both devices must be on the same network. Allow Node.js through Windows Firewall on private networks.
+                Guest Wi-Fi often blocks devices from reaching each other. With a hotspot, choose to stay connected if
+                Android says it has no internet.</p>
+        </details>
+    </main>
+    <footer>Designed and maintained by<a href="https://sanchitbuilds-com.onrender.com/" target="_blank" rel="noopener">
+            SanchitBuilds.com ↗</a></footer>
+    <script src="/sha256.js"></script>
+    <script src="/app.js"></script>
+</body>
+
+</html>

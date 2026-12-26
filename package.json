@@ -1,0 +1,18 @@
+{
+    "name": "shareflow",
+    "version": "1.0.0",
+    "private": true,
+    "author": "SanchitBuilds.com",
+    "engines": {
+        "node": ">=22"
+    },
+    "scripts": {
+        "start": "node server.js",
+        "test": "node --test test.js test-online.js"
+    },
+    "dependencies": {
+        "hash-wasm": "4.13.0",
+        "qrcode": "1.5.4",
+        "yazl": "3.3.1"
+    }
+}
